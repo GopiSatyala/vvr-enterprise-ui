@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VVR Enterprise — Plumbing & Real Estate | Visakhapatnam</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#0a3d6b;--blue2:#1565c0;--orange:#f57c00;--orange2:#ff9800;
+  --red:#c62828;--green:#2e7d32;--white:#ffffff;--offwhite:#f4f6f9;
+  --gray:#6b7280;--lightgray:#e5e7eb;--dark:#0d1117;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--offwhite);color:var(--dark);overflow-x:hidden;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--blue);color:white;padding:0.5rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;flex-wrap:wrap;gap:0.5rem;}
+.topbar a{color:#90caf9;text-decoration:none;}
+.topbar-right{display:flex;gap:1.5rem;align-items:center;}
+
+/* ── NAV ── */
+nav{background:white;box-shadow:0 2px 12px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 2rem;flex-wrap:wrap;gap:1rem;}
+.logo{display:flex;align-items:center;gap:0.8rem;text-decoration:none;}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--blue);letter-spacing:1px;line-height:1;}
+.logo-sub{font-size:0.65rem;color:var(--gray);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.nav-links{display:flex;gap:0.3rem;align-items:center;flex-wrap:wrap;}
+.nav-links a{text-decoration:none;padding:0.5rem 1rem;border-radius:8px;font-weight:600;font-size:0.88rem;color:var(--blue);transition:all 0.2s;}
+.nav-links a:hover{background:var(--offwhite);}
+.nav-links a.active-plumb{background:var(--blue);color:white;}
+.nav-links a.active-re{background:var(--orange);color:white;}
+.nav-links .admin-btn{background:var(--dark);color:white;padding:0.5rem 1.1rem;border-radius:8px;font-size:0.82rem;}
+.nav-links .admin-btn:hover{background:#333;color:white;}
+
+/* ── HERO ── */
+.hero{min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue) 0%,#1565c0 50%,#0a3d6b 100%);}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-content{position:relative;z-index:1;padding:3rem 2rem 3rem 4rem;max-width:700px;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.15);color:white;padding:0.4rem 1.2rem;border-radius:100px;font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,0.2);}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,5.5rem);color:white;line-height:0.95;margin-bottom:1.2rem;letter-spacing:2px;}
+.hero h1 span{color:var(--orange2);}
+.hero p{color:rgba(255,255,255,0.8);font-size:1.05rem;line-height:1.7;margin-bottom:2rem;max-width:520px;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-orange{background:var(--orange);color:white;padding:0.85rem 2rem;border-radius:10px;text-decoration:none;font-weight:800;font-size:0.95rem;transition:all 0.2s;display:inline-block;border:none;cursor:pointer;}
+.btn-orange:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,124,0,0.4);}
+.btn-white{background:white;color:var(--blue);padding:0.85rem 2rem;border-radius:10px;text-decoration:none;font-weight:800;font-size:0.95rem;transition:all 0.2s;display:inline-block;}
+.btn-white:hover{background:var(--offwhite);transform:translateY(-2px);}
+.hero-cards{position:absolute;right:3rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1rem;z-index:1;}
+.hero-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:1.2rem 1.5rem;color:white;min-width:200px;}
+.hero-card-icon{font-size:1.8rem;margin-bottom:0.4rem;}
+.hero-card-title{font-weight:800;font-size:0.9rem;}
+.hero-card-sub{font-size:0.75rem;color:rgba(255,255,255,0.7);}
+
+/* ── SECTION DIVIDER ── */
+.section-divider{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;}
+.divider-badge{padding:0.4rem 1.2rem;border-radius:100px;font-size:0.75rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;}
+.divider-badge.blue{background:var(--blue);color:white;}
+.divider-badge.orange{background:var(--orange);color:white;}
+.divider-line{flex:1;height:2px;background:var(--lightgray);}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,2.8rem);letter-spacing:1px;margin-bottom:0.5rem;}
+.section-sub{color:var(--gray);font-size:0.95rem;line-height:1.6;margin-bottom:2rem;}
+
+/* ── PLUMBING SECTION ── */
+#plumbing{background:white;padding:5rem 2rem;}
+.plumbing-inner{max-width:1200px;margin:0 auto;}
+.categories{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:2rem;}
+.cat-btn{padding:0.5rem 1.2rem;border-radius:100px;border:2px solid var(--lightgray);background:white;font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.2s;color:var(--gray);}
+.cat-btn:hover,.cat-btn.active{background:var(--blue);border-color:var(--blue);color:white;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem;}
+.product-card{background:var(--offwhite);border-radius:14px;overflow:hidden;transition:all 0.3s;border:2px solid transparent;cursor:pointer;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.1);border-color:var(--blue);}
+.product-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,#e3f2fd,#bbdefb);position:relative;}
+.product-badge{position:absolute;top:0.6rem;left:0.6rem;background:var(--orange);color:white;font-size:0.65rem;font-weight:800;padding:0.25rem 0.6rem;border-radius:100px;text-transform:uppercase;letter-spacing:0.5px;}
+.product-info{padding:1.1rem;}
+.product-cat{font-size:0.7rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem;}
+.product-name{font-weight:800;font-size:0.95rem;margin-bottom:0.3rem;}
+.product-price{font-size:1rem;font-weight:800;color:var(--blue);}
+.product-price del{color:var(--gray);font-weight:400;font-size:0.82rem;margin-right:0.3rem;}
+.enquire-btn{display:block;width:100%;margin-top:0.8rem;background:var(--blue);color:white;border:none;padding:0.6rem;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:background 0.2s;}
+.enquire-btn:hover{background:var(--blue2);}
+
+/* ── REAL ESTATE SECTION ── */
+#realestate{background:linear-gradient(180deg,#fff8f0 0%,white 100%);padding:5rem 2rem;}
+.realestate-inner{max-width:1200px;margin:0 auto;}
+.prop-filters{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:2rem;}
+.prop-btn{padding:0.5rem 1.2rem;border-radius:100px;border:2px solid var(--lightgray);background:white;font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.2s;color:var(--gray);}
+.prop-btn:hover,.prop-btn.active{background:var(--orange);border-color:var(--orange);color:white;}
+.properties-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+.prop-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.07);transition:all 0.3s;border:2px solid transparent;}
+.prop-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.12);border-color:var(--orange);}
+.prop-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;background:linear-gradient(135deg,#fff3e0,#ffe0b2);}
+.prop-type-badge{position:absolute;top:0.8rem;left:0.8rem;padding:0.3rem 0.8rem;border-radius:100px;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;}
+.prop-type-badge.plot{background:#e8f5e9;color:#2e7d32;}
+.prop-type-badge.flat{background:#e3f2fd;color:#1565c0;}
+.prop-type-badge.agri{background:#f3e5f5;color:#6a1b9a;}
+.prop-available{position:absolute;top:0.8rem;right:0.8rem;background:#e8f5e9;color:#2e7d32;font-size:0.65rem;font-weight:800;padding:0.25rem 0.6rem;border-radius:100px;}
+.prop-info{padding:1.3rem;}
+.prop-name{font-weight:800;font-size:1rem;margin-bottom:0.3rem;}
+.prop-location{font-size:0.82rem;color:var(--gray);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.3rem;}
+.prop-details{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:0.8rem;}
+.prop-detail{background:var(--offwhite);padding:0.3rem 0.7rem;border-radius:6px;font-size:0.75rem;font-weight:700;color:var(--dark);}
+.prop-price{font-size:1.1rem;font-weight:800;color:var(--orange);}
+.prop-price span{font-size:0.75rem;color:var(--gray);font-weight:400;}
+.contact-prop-btn{display:block;width:100%;margin-top:0.8rem;background:var(--orange);color:white;border:none;padding:0.65rem;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:background 0.2s;}
+.contact-prop-btn:hover{background:#e65100;}
+
+/* ── WHY US ── */
+#whyus{background:var(--blue);padding:5rem 2rem;color:white;}
+.whyus-inner{max-width:1200px;margin:0 auto;}
+#whyus .section-title{color:white;}
+#whyus .section-sub{color:rgba(255,255,255,0.7);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem;}
+.why-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:1.8rem;text-align:center;transition:all 0.3s;}
+.why-card:hover{background:rgba(255,255,255,0.15);transform:translateY(-3px);}
+.why-icon{font-size:2.5rem;margin-bottom:1rem;}
+.why-title{font-weight:800;font-size:0.95rem;margin-bottom:0.5rem;}
+.why-desc{font-size:0.82rem;color:rgba(255,255,255,0.65);line-height:1.6;}
+
+/* ── CONTACT ── */
+#contact{background:white;padding:5rem 2rem;}
+.contact-inner{max-width:1100px;margin:0 auto;}
+.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;margin-top:2rem;}
+.contact-left h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px;margin-bottom:0.5rem;}
+.contact-left p{color:var(--gray);line-height:1.7;margin-bottom:2rem;}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.3rem;padding:1rem;background:var(--offwhite);border-radius:12px;}
+.contact-item-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.contact-item-icon.blue{background:#e3f2fd;}
+.contact-item-icon.green{background:#e8f5e9;}
+.contact-item-icon.orange{background:#fff3e0;}
+.contact-item-label{font-size:0.72rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;}
+.contact-item-val{font-weight:700;font-size:0.92rem;color:var(--dark);}
+.whatsapp-big{display:flex;align-items:center;justify-content:center;gap:0.8rem;background:#25d366;color:white;padding:1rem;border-radius:12px;text-decoration:none;font-weight:800;font-size:1rem;margin-top:1.5rem;transition:all 0.2s;}
+.whatsapp-big:hover{background:#128c7e;transform:translateY(-2px);}
+.contact-form{background:var(--offwhite);padding:2rem;border-radius:16px;}
+.contact-form h4{font-weight:800;font-size:1.1rem;margin-bottom:1.3rem;color:var(--blue);}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:0.8rem;font-weight:700;color:var(--gray);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:0.8rem 1rem;border:2px solid var(--lightgray);border-radius:10px;font-family:'Nunito',sans-serif;font-size:0.9rem;background:white;outline:none;transition:border-color 0.2s;color:var(--dark);}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--blue);}
+.form-group textarea{resize:vertical;min-height:110px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{width:100%;background:var(--blue);color:white;border:none;padding:1rem;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.submit-btn:hover{background:var(--blue2);transform:translateY(-1px);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:white;padding:3rem 2rem 1.5rem;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px;color:white;margin-bottom:0.5rem;}
+.footer-logo span{color:var(--orange2);}
+.footer-desc{color:#6b7280;font-size:0.85rem;line-height:1.7;margin-bottom:1rem;}
+.footer-col h4{font-size:0.75rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange2);margin-bottom:1rem;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:0.6rem;}
+.footer-col a{color:#6b7280;text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
+.footer-col a:hover{color:white;}
+.footer-bottom{border-top:1px solid #1f2937;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{color:#4b5563;font-size:0.8rem;}
+
+/* ── FLOATING WHATSAPP ── */
+.float-wa{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:58px;height:58px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 4px 20px rgba(37,211,102,0.5);text-decoration:none;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5);}50%{box-shadow:0 4px 30px rgba(37,211,102,0.8);}}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:16px;width:100%;max-width:480px;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--gray);}
+.modal h3{font-weight:800;font-size:1.2rem;margin-bottom:1.2rem;color:var(--blue);}
+
+/* ── ADMIN PANEL ── */
+#adminPanel{display:none;position:fixed;inset:0;background:#0d1117;z-index:2000;overflow-y:auto;}
+.admin-topbar{background:#161b22;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #30363d;}
+.admin-topbar h2{color:white;font-size:1rem;font-weight:800;}
+.admin-close{background:var(--red);color:white;border:none;padding:0.5rem 1.2rem;border-radius:8px;cursor:pointer;font-weight:700;font-size:0.85rem;}
+.admin-body{max-width:900px;margin:0 auto;padding:2rem;}
+.admin-tabs{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+.admin-tab{padding:0.6rem 1.5rem;border-radius:8px;border:none;background:#161b22;color:#8b949e;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.2s;}
+.admin-tab.active{background:var(--blue);color:white;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.admin-form{background:#161b22;border-radius:12px;padding:1.5rem;border:1px solid #30363d;}
+.admin-form h3{color:white;font-weight:800;margin-bottom:1.2rem;font-size:1rem;}
+.admin-field{margin-bottom:1rem;}
+.admin-field label{display:block;font-size:0.78rem;font-weight:700;color:#8b949e;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;}
+.admin-field input,.admin-field textarea,.admin-field select{width:100%;padding:0.75rem 1rem;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:white;font-family:'Nunito',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;}
+.admin-field input:focus,.admin-field textarea:focus{border-color:var(--blue);}
+.admin-field textarea{min-height:80px;resize:vertical;}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.admin-btn{background:var(--blue);color:white;border:none;padding:0.8rem 2rem;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.9rem;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.admin-btn:hover{background:var(--blue2);}
+.admin-btn.orange{background:var(--orange);}
+.admin-btn.orange:hover{background:var(--orange2);}
+.upload-area{border:2px dashed #30363d;border-radius:10px;padding:2rem;text-align:center;cursor:pointer;transition:border-color 0.2s;background:#0d1117;}
+.upload-area:hover{border-color:var(--blue);}
+.upload-area p{color:#8b949e;font-size:0.85rem;}
+.upload-area .upload-icon{font-size:2rem;margin-bottom:0.5rem;}
+.img-preview{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem;}
+.img-preview img{width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #30363d;}
+.items-list{margin-top:2rem;}
+.items-list h3{color:white;font-weight:800;margin-bottom:1rem;font-size:0.95rem;}
+.item-row{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:0.7rem;flex-wrap:wrap;gap:0.5rem;}
+.item-row-info{display:flex;align-items:center;gap:0.8rem;}
+.item-row-img{width:50px;height:50px;border-radius:8px;object-fit:cover;background:#30363d;display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.item-row-name{color:white;font-weight:700;font-size:0.88rem;}
+.item-row-sub{color:#8b949e;font-size:0.75rem;}
+.delete-btn{background:#21262d;border:1px solid #f85149;color:#f85149;border-radius:6px;padding:0.35rem 0.8rem;font-size:0.75rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.delete-btn:hover{background:#f85149;color:white;}
+.admin-login{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;}
+.admin-login-box{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:2.5rem;width:100%;max-width:380px;text-align:center;}
+.admin-login-box h2{color:white;font-size:1.3rem;font-weight:800;margin-bottom:0.5rem;}
+.admin-login-box p{color:#8b949e;font-size:0.85rem;margin-bottom:2rem;}
+.admin-login-box input{width:100%;padding:0.85rem 1rem;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:white;font-family:'Nunito',sans-serif;font-size:0.95rem;outline:none;margin-bottom:1rem;text-align:center;}
+.login-btn{width:100%;background:var(--blue);color:white;border:none;padding:0.9rem;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:background 0.2s;}
+.login-btn:hover{background:var(--blue2);}
+.imgbb-note{background:#21262d;border-radius:8px;padding:0.8rem 1rem;font-size:0.75rem;color:#8b949e;margin-top:1rem;text-align:left;border-left:3px solid var(--orange);}
+.imgbb-note strong{color:var(--orange2);}
+.success-msg{background:#1a472a;color:#69db7c;padding:0.8rem 1rem;border-radius:8px;font-size:0.85rem;font-weight:700;margin-top:1rem;display:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-cards{display:none;}
+  .hero-content{padding:2rem 1.5rem;}
+  .contact-layout{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .admin-row{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .topbar{font-size:0.72rem;padding:0.4rem 1rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
+.hero-content>*{animation:fadeUp 0.6s ease both;}
+.hero-content>*:nth-child(1){animation-delay:0.1s;}
+.hero-content>*:nth-child(2){animation-delay:0.25s;}
+.hero-content>*:nth-child(3){animation-delay:0.4s;}
+.hero-content>*:nth-child(4){animation-delay:0.55s;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 Baknaplam, Madhurwarda, Visakhapatnam</span>
+  <div class="topbar-right">
+    <span>📞 <a href="tel:9966934254">9966934254</a></span>
+    <span>✉️ <a href="mailto:vvrenterprise@gmail.com">vvrenterprise@gmail.com</a></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🔧</div>
+      <div>
+        <div class="logo-text">VVR Enterprise</div>
+        <div class="logo-sub">Plumbing & Real Estate</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#plumbing">🔧 Plumbing & Hardware</a>
+      <a href="#realestate">🏠 Real Estate</a>
+      <a href="#whyus">Why Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="admin-btn" onclick="openAdmin(event)">⚙️ Admin</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Trusted in Visakhapatnam Since Day One</div>
+    <h1>Your Trusted<br/><span>Partner</span> for<br/>Plumbing &<br/>Real Estate</h1>
+    <p>Quality plumbing & hardware supplies + premium property deals — all under one roof. Serving Visakhapatnam with pride.</p>
+    <div class="hero-btns">
+      <a href="#plumbing" class="btn-orange">Shop Plumbing →</a>
+      <a href="#realestate" class="btn-white">View Properties →</a>
+    </div>
+  </div>
+  <div class="hero-cards">
+    <div class="hero-card">
+      <div class="hero-card-icon">🔧</div>
+      <div class="hero-card-title">Plumbing & Hardware</div>
+      <div class="hero-card-sub">Pipes, fittings, tools & more</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🏠</div>
+      <div class="hero-card-title">Real Estate Broker</div>
+      <div class="hero-card-sub">Plots, flats, agriculture land</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">📞</div>
+      <div class="hero-card-title">Call Anytime</div>
+      <div class="hero-card-sub">9966934254</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLUMBING SECTION -->
+<section id="plumbing">
+  <div class="plumbing-inner">
+    <div class="section-divider">
+      <span class="divider-badge blue">🔧 Plumbing & Hardware</span>
+      <div class="divider-line"></div>
+    </div>
+    <h2 class="section-title">Plumbing & Hardware Products</h2>
+    <p class="section-sub">Quality pipes, fittings, sanitary ware and hardware tools — everything you need for your home or project.</p>
+    <div class="categories" id="catFilters">
+      <button class="cat-btn active" onclick="filterProducts('all',this)">All Products</button>
+      <button class="cat-btn" onclick="filterProducts('pipes',this)">Pipes & Fittings</button>
+      <button class="cat-btn" onclick="filterProducts('sanitary',this)">Sanitary Ware</button>
+      <button class="cat-btn" onclick="filterProducts('tools',this)">Tools</button>
+      <button class="cat-btn" onclick="filterProducts('valves',this)">Valves & Taps</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Products loaded from JS -->
+    </div>
+  </div>
+</section>
+
+<!-- REAL ESTATE SECTION -->
+<section id="realestate">
+  <div class="realestate-inner">
+    <div class="section-divider">
+      <span class="divider-badge orange">🏠 Real Estate</span>
+      <div class="divider-line"></div>
+    </div>
+    <h2 class="section-title">Available Properties</h2>
+    <p class="section-sub">Explore plots, flats, and agriculture land across Visakhapatnam. Contact us for site visits and best deals.</p>
+    <div class="prop-filters" id="propFilters">
+      <button class="prop-btn active" onclick="filterProps('all',this)">All Properties</button>
+      <button class="prop-btn" onclick="filterProps('plot',this)">🏞️ Plots</button>
+      <button class="prop-btn" onclick="filterProps('flat',this)">🏢 Flats</button>
+      <button class="prop-btn" onclick="filterProps('agriculture',this)">🌾 Agriculture</button>
+    </div>
+    <div class="properties-grid" id="propertiesGrid">
+      <!-- Properties loaded from JS -->
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="whyus">
+  <div class="whyus-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-divider"><span class="divider-badge" style="background:var(--orange2);color:white;">Why Choose Us</span><div class="divider-line" style="background:rgba(255,255,255,0.2);"></div></div>
+    <h2 class="section-title">Why VVR Enterprise?</h2>
+    <p class="section-sub">We combine quality products with honest service — building trust one customer at a time.</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🏆</div><div class="why-title">Quality Products</div><div class="why-desc">Only trusted brands for plumbing & hardware — no compromise on quality.</div></div>
+      <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Best Prices</div><div class="why-desc">Competitive pricing for all products. No hidden charges — what you see is what you pay.</div></div>
+      <div class="why-card"><div class="why-icon">🤝</div><div class="why-title">Honest Brokerage</div><div class="why-desc">Transparent real estate dealings. We show you verified properties with clear documentation.</div></div>
+      <div class="why-card"><div class="why-icon">📞</div><div class="why-title">Always Reachable</div><div class="why-desc">Call or WhatsApp us anytime at 9966934254 — we respond fast.</div></div>
+      <div class="why-card"><div class="why-icon">📍</div><div class="why-title">Local Experts</div><div class="why-desc">Deep knowledge of Visakhapatnam market — plumbing supplies & property both.</div></div>
+      <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Fast Delivery</div><div class="why-desc">Quick supply of plumbing materials for urgent projects and repairs.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-divider"><span class="divider-badge blue">📞 Contact Us</span><div class="divider-line"></div></div>
+    <h2 class="section-title">Reach VVR Enterprise</h2>
+    <div class="contact-layout">
+      <div class="contact-left">
+        <h3>We're Here to Help You</h3>
+        <p>Whether you need plumbing supplies or want to buy/sell property — reach out and we'll get back to you quickly.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon blue">📞</div>
+          <div><div class="contact-item-label">Phone & WhatsApp</div><div class="contact-item-val">9966934254</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon orange">✉️</div>
+          <div><div class="contact-item-label">Email</div><div class="contact-item-val">vvrenterprise@gmail.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon green">📍</div>
+          <div><div class="contact-item-label">Location</div><div class="contact-item-val">Baknaplam, Madhurwarda,<br/>Visakhapatnam</div></div>
+        </div>
+        <a href="https://wa.me/919966934254" target="_blank" class="whatsapp-big">
+          💬 Chat on WhatsApp Now
+        </a>
+      </div>
+      <div class="contact-form">
+        <h4>📬 Send us a Message</h4>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name" id="cf-name"/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="Your number" id="cf-phone"/></div>
+        </div>
+        <div class="form-group"><label>I'm Interested In</label>
+          <select id="cf-interest">
+            <option>Plumbing / Hardware Products</option>
+            <option>Buying a Plot</option>
+            <option>Buying a Flat</option>
+            <option>Agriculture Land</option>
+            <option>Selling My Property</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us what you need..." id="cf-msg"></textarea></div>
+        <button class="submit-btn" onclick="sendContact()">Send Message →</button>
+        <div class="success-msg" id="cf-success">✅ Message sent! We'll contact you shortly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">VVR <span>Enterprise</span></div>
+        <div class="footer-desc">Your one-stop destination for quality plumbing & hardware supplies and trusted real estate brokerage in Visakhapatnam.</div>
+        <div style="color:#6b7280;font-size:0.82rem;">📍 Baknaplam, Madhurwarda, Visakhapatnam</div>
+      </div>
+      <div class="footer-col">
+        <h4>Plumbing</h4>
+        <ul>
+          <li><a href="#plumbing">Pipes & Fittings</a></li>
+          <li><a href="#plumbing">Sanitary Ware</a></li>
+          <li><a href="#plumbing">Tools & Hardware</a></li>
+          <li><a href="#plumbing">Valves & Taps</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Real Estate</h4>
+        <ul>
+          <li><a href="#realestate">Available Plots</a></li>
+          <li><a href="#realestate">Flats & Apartments</a></li>
+          <li><a href="#realestate">Agriculture Land</a></li>
+          <li><a href="#contact">Contact Broker</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 VVR Enterprise. All rights reserved. | Visakhapatnam</p>
+      <p>📞 9966934254 | vvrenterprise@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919966934254" class="float-wa" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- ENQUIRY MODAL -->
+<div class="modal-overlay" id="enquiryModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle">Enquire About This Item</h3>
+    <div class="form-group"><label>Your Name</label><input type="text" id="m-name" placeholder="Full name"/></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" id="m-phone" placeholder="Your number"/></div>
+    <div class="form-group"><label>Message</label><textarea id="m-msg" placeholder="I'm interested in..."></textarea></div>
+    <button class="submit-btn" onclick="sendEnquiry()">Send Enquiry via WhatsApp →</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <!-- LOGIN -->
+  <div id="adminLogin" class="admin-login">
+    <div class="admin-login-box">
+      <div style="font-size:2rem;margin-bottom:0.5rem;">⚙️</div>
+      <h2>VVR Admin Panel</h2>
+      <p>Enter your password to manage listings</p>
+      <input type="password" id="adminPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkLogin()"/>
+      <button class="login-btn" onclick="checkLogin()">Login →</button>
+      <p style="color:#8b949e;font-size:0.75rem;margin-top:1rem;">Default password: <strong style="color:#e6edf3;">vvr2026</strong></p>
+    </div>
+  </div>
+  <!-- DASHBOARD -->
+  <div id="adminDashboard" style="display:none;">
+    <div class="admin-topbar">
+      <h2>⚙️ VVR Enterprise — Admin Panel</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕ Close</button>
+    </div>
+    <div class="admin-body">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('products')">🔧 Add Product</button>
+        <button class="admin-tab" onclick="switchTab('properties')">🏠 Add Property</button>
+        <button class="admin-tab" onclick="switchTab('settings')">⚙️ Settings</button>
+      </div>
+
+      <!-- ADD PRODUCT -->
+      <div class="admin-section active" id="tab-products">
+        <div class="admin-form">
+          <h3>➕ Add New Plumbing / Hardware Product</h3>
+          <div class="admin-row">
+            <div class="admin-field"><label>Product Name</label><input type="text" id="p-name" placeholder="e.g. PVC Pipe 4 inch"/></div>
+            <div class="admin-field"><label>Category</label>
+              <select id="p-cat">
+                <option value="pipes">Pipes & Fittings</option>
+                <option value="sanitary">Sanitary Ware</option>
+                <option value="tools">Tools</option>
+                <option value="valves">Valves & Taps</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-field"><label>Price (₹)</label><input type="text" id="p-price" placeholder="e.g. ₹250"/></div>
+            <div class="admin-field"><label>Original Price (₹) — optional</label><input type="text" id="p-oldprice" placeholder="e.g. ₹300"/></div>
+          </div>
+          <div class="admin-field"><label>Description (optional)</label><textarea id="p-desc" placeholder="Short description..."></textarea></div>
+          <div class="admin-field">
+            <label>Product Image</label>
+            <div class="upload-area" onclick="document.getElementById('p-img').click()">
+              <div class="upload-icon">📁</div>
+              <p>Click to upload image — will be saved to ImgBB automatically</p>
+              <input type="file" id="p-img" accept="image/*" style="display:none" onchange="previewImage(this,'p-preview')"/>
+            </div>
+            <div class="img-preview" id="p-preview"></div>
+          </div>
+          <div class="imgbb-note"><strong>⚠️ ImgBB API Key:</strong> Add your key in Settings tab to enable auto image upload.</div>
+          <button class="admin-btn" onclick="addProduct()">➕ Add Product</button>
+          <div class="success-msg" id="p-success">✅ Product added successfully!</div>
+        </div>
+        <div class="items-list">
+          <h3 style="color:white;">📦 Current Products (<span id="p-count">0</span>)</h3>
+          <div id="productsList"></div>
+        </div>
+      </div>
+
+      <!-- ADD PROPERTY -->
+      <div class="admin-section" id="tab-properties">
+        <div class="admin-form">
+          <h3>➕ Add New Property Listing</h3>
+          <div class="admin-row">
+            <div class="admin-field"><label>Property Name / Title</label><input type="text" id="pr-name" placeholder="e.g. 200 Sq.Yd Plot in Madhurawada"/></div>
+            <div class="admin-field"><label>Type</label>
+              <select id="pr-type">
+                <option value="plot">Plot</option>
+                <option value="flat">Flat</option>
+                <option value="agriculture">Agriculture Land</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-field"><label>Price</label><input type="text" id="pr-price" placeholder="e.g. ₹45 Lakhs"/></div>
+            <div class="admin-field"><label>Area / Size</label><input type="text" id="pr-area" placeholder="e.g. 200 Sq.Yd / 3 BHK / 2 Acres"/></div>
+          </div>
+          <div class="admin-field"><label>Location</label><input type="text" id="pr-loc" placeholder="e.g. Madhurawada, Visakhapatnam"/></div>
+          <div class="admin-field"><label>Description</label><textarea id="pr-desc" placeholder="Details about road access, DTCP approval, distance from main road..."></textarea></div>
+          <div class="admin-field">
+            <label>Property Photos (up to 3)</label>
+            <div class="upload-area" onclick="document.getElementById('pr-img').click()">
+              <div class="upload-icon">🏠</div>
+              <p>Click to upload property photos — auto saved to ImgBB</p>
+              <input type="file" id="pr-img" accept="image/*" multiple style="display:none" onchange="previewImage(this,'pr-preview')"/>
+            </div>
+            <div class="img-preview" id="pr-preview"></div>
+          </div>
+          <div class="imgbb-note"><strong>⚠️ ImgBB API Key:</strong> Add your key in Settings tab to enable auto image upload.</div>
+          <button class="admin-btn orange" onclick="addProperty()">➕ Add Property</button>
+          <div class="success-msg" id="pr-success">✅ Property added successfully!</div>
+        </div>
+        <div class="items-list">
+          <h3 style="color:white;">🏠 Current Properties (<span id="pr-count">0</span>)</h3>
+          <div id="propertiesList"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="admin-section" id="tab-settings">
+        <div class="admin-form">
+          <h3>⚙️ Settings</h3>
+          <div class="admin-field">
+            <label>ImgBB API Key</label>
+            <input type="text" id="imgbb-key" placeholder="Paste your ImgBB API key here"/>
+            <p style="color:#8b949e;font-size:0.75rem;margin-top:0.5rem;">Get free key at: <strong style="color:#58a6ff;">api.imgbb.com</strong> → Sign up → Get API Key</p>
+          </div>
+          <div class="admin-field">
+            <label>Admin Password (change)</label>
+            <input type="password" id="new-pass" placeholder="Enter new password"/>
+          </div>
+          <button class="admin-btn" onclick="saveSettings()">💾 Save Settings</button>
+          <div class="success-msg" id="settings-success">✅ Settings saved!</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA STORE ──
+let products = JSON.parse(localStorage.getItem('vvr_products') || '[]');
+let properties = JSON.parse(localStorage.getItem('vvr_properties') || '[]');
+let imgbbKey = localStorage.getItem('vvr_imgbb') || 'YOUR_IMGBB_API_KEY';
+let adminPass = localStorage.getItem('vvr_pass') || 'vvr2026';
+
+// Default sample data
+if(products.length===0){
+  products=[
+    {id:1,name:'PVC Pipe 4 inch',cat:'pipes',price:'₹180',oldprice:'₹220',img:'🔵',badge:'Popular'},
+    {id:2,name:'CPVC Hot Water Pipe',cat:'pipes',price:'₹320',oldprice:'',img:'🟡',badge:''},
+    {id:3,name:'Ball Valve 1 inch',cat:'valves',price:'₹95',oldprice:'₹120',img:'🔴',badge:'Sale'},
+    {id:4,name:'Western Toilet Seat',cat:'sanitary',price:'₹4,500',oldprice:'₹5,200',img:'🚽',badge:''},
+    {id:5,name:'Pipe Wrench Set',cat:'tools',price:'₹650',oldprice:'',img:'🔧',badge:'New'},
+    {id:6,name:'Water Tap Chrome',cat:'valves',price:'₹280',oldprice:'₹350',img:'🚰',badge:''},
+    {id:7,name:'Basin Mixer Tap',cat:'sanitary',price:'₹1,200',oldprice:'',img:'🪠',badge:''},
+    {id:8,name:'Pipe Cutter Tool',cat:'tools',price:'₹420',oldprice:'₹500',img:'✂️',badge:''},
+  ];
+  localStorage.setItem('vvr_products',JSON.stringify(products));
+}
+if(properties.length===0){
+  properties=[
+    {id:1,name:'200 Sq.Yd Plot — Madhurawada',type:'plot',price:'₹45 Lakhs',area:'200 Sq.Yd',loc:'Madhurawada, Visakhapatnam',img:'🏞️',desc:'DTCP approved, corner plot, 30ft road access'},
+    {id:2,name:'3 BHK Flat — MVP Colony',type:'flat',price:'₹85 Lakhs',area:'1450 Sq.ft',loc:'MVP Colony, Visakhapatnam',img:'🏢',desc:'2nd floor, lift, car parking, ready to move'},
+    {id:3,name:'2 Acres Agriculture Land',type:'agriculture',price:'₹28 Lakhs',area:'2 Acres',loc:'Sabbavaram, Visakhapatnam',img:'🌾',desc:'Fertile land, borewell, road access, patta available'},
+    {id:4,name:'150 Sq.Yd Plot — Kommadi',type:'plot',price:'₹32 Lakhs',area:'150 Sq.Yd',loc:'Kommadi, Visakhapatnam',img:'🏡',desc:'Residential zone, gated layout, near highway'},
+  ];
+  localStorage.setItem('vvr_properties',JSON.stringify(properties));
+}
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter='all'){
+  const grid=document.getElementById('productsGrid');
+  const filtered=filter==='all'?products:products.filter(p=>p.cat===filter);
+  if(filtered.length===0){grid.innerHTML='<p style="color:var(--gray);grid-column:1/-1;">No products in this category yet. Add some from the Admin Panel!</p>';return;}
+  grid.innerHTML=filtered.map(p=>`
+    <div class="product-card">
+      <div class="product-img">
+        ${p.imgUrl?`<img src="${p.imgUrl}" style="width:100%;height:100%;object-fit:cover;"/>`:p.img||'📦'}
+        ${p.badge?`<span class="product-badge">${p.badge}</span>`:''}
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">${p.oldprice?`<del>${p.oldprice}</del>`:''} ${p.price}</div>
+        <button class="enquire-btn" onclick="openEnquiry('${p.name}','product')">Enquire Now</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER PROPERTIES ──
+function renderProperties(filter='all'){
+  const grid=document.getElementById('propertiesGrid');
+  const filtered=filter==='all'?properties:properties.filter(p=>p.type===filter);
+  if(filtered.length===0){grid.innerHTML='<p style="color:var(--gray);grid-column:1/-1;">No properties listed yet. Add some from the Admin Panel!</p>';return;}
+  grid.innerHTML=filtered.map(p=>`
+    <div class="prop-card">
+      <div class="prop-img">
+        ${p.imgUrl?`<img src="${p.imgUrl}" style="width:100%;height:100%;object-fit:cover;"/>`:p.img||'🏠'}
+        <span class="prop-type-badge ${p.type}">${p.type==='plot'?'🏞️ Plot':p.type==='flat'?'🏢 Flat':'🌾 Agriculture'}</span>
+        <span class="prop-available">✅ Available</span>
+      </div>
+      <div class="prop-info">
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-location">📍 ${p.loc}</div>
+        <div class="prop-details">
+          <span class="prop-detail">📐 ${p.area}</span>
+        </div>
+        ${p.desc?`<div style="font-size:0.8rem;color:var(--gray);margin-bottom:0.8rem;">${p.desc}</div>`:''}
+        <div class="prop-price">${p.price} <span>— Negotiable</span></div>
+        <button class="contact-prop-btn" onclick="openEnquiry('${p.name}','property')">📞 Contact for This Property</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── FILTERS ──
+function filterProducts(cat,btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+function filterProps(type,btn){
+  document.querySelectorAll('.prop-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProperties(type);
+}
+
+// ── ENQUIRY MODAL ──
+let currentEnquiry='';
+function openEnquiry(name,type){
+  currentEnquiry=name;
+  document.getElementById('modalTitle').textContent=type==='product'?`Enquire: ${name}`:`Enquire About: ${name}`;
+  document.getElementById('m-msg').value=`Hi, I am interested in "${name}". Please contact me.`;
+  document.getElementById('enquiryModal').classList.add('open');
+}
+function closeModal(){document.getElementById('enquiryModal').classList.remove('open');}
+function sendEnquiry(){
+  const name=document.getElementById('m-name').value.trim();
+  const phone=document.getElementById('m-phone').value.trim();
+  const msg=document.getElementById('m-msg').value.trim();
+  if(!name||!phone){alert('Please enter your name and phone number.');return;}
+  const text=encodeURIComponent(`Hello VVR Enterprise,\n\nName: ${name}\nPhone: ${phone}\n\n${msg}`);
+  window.open(`https://wa.me/919966934254?text=${text}`,'_blank');
+  closeModal();
+}
+
+// ── CONTACT FORM ──
+function sendContact(){
+  const name=document.getElementById('cf-name').value.trim();
+  const phone=document.getElementById('cf-phone').value.trim();
+  const interest=document.getElementById('cf-interest').value;
+  const msg=document.getElementById('cf-msg').value.trim();
+  if(!name||!phone){alert('Please enter your name and phone number.');return;}
+  const text=encodeURIComponent(`Hello VVR Enterprise,\n\nName: ${name}\nPhone: ${phone}\nInterested In: ${interest}\n\n${msg||'Please contact me.'}`);
+  window.open(`https://wa.me/919966934254?text=${text}`,'_blank');
+  document.getElementById('cf-success').style.display='block';
+  setTimeout(()=>document.getElementById('cf-success').style.display='none',4000);
+}
+
+// ── ADMIN ──
+function openAdmin(e){e.preventDefault();document.getElementById('adminPanel').style.display='block';}
+function closeAdmin(){document.getElementById('adminPanel').style.display='none';}
+function checkLogin(){
+  const pass=document.getElementById('adminPass').value;
+  if(pass===adminPass){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminDashboard').style.display='block';
+    renderAdminLists();
+  } else {
+    alert('❌ Incorrect password. Try: vvr2026');
+  }
+}
+function switchTab(tab){
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>{
+    const tabs=['products','properties','settings'];
+    t.classList.toggle('active',tabs[i]===tab);
+  });
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+
+// ── IMAGE UPLOAD TO IMGBB ──
+async function uploadToImgBB(file){
+  const key=localStorage.getItem('vvr_imgbb')||'YOUR_IMGBB_API_KEY';
+  if(key==='YOUR_IMGBB_API_KEY'){return null;}
+  const formData=new FormData();
+  formData.append('image',file);
+  try{
+    const res=await fetch(`https://api.imgbb.com/1/upload?key=${key}`,{method:'POST',body:formData});
+    const data=await res.json();
+    return data.success?data.data.url:null;
+  }catch{return null;}
+}
+
+function previewImage(input,previewId){
+  const preview=document.getElementById(previewId);
+  preview.innerHTML='';
+  Array.from(input.files).slice(0,3).forEach(file=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=document.createElement('img');
+      img.src=e.target.result;
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addProduct(){
+  const name=document.getElementById('p-name').value.trim();
+  const cat=document.getElementById('p-cat').value;
+  const price=document.getElementById('p-price').value.trim();
+  const oldprice=document.getElementById('p-oldprice').value.trim();
+  const desc=document.getElementById('p-desc').value.trim();
+  const imgFile=document.getElementById('p-img').files[0];
+  if(!name||!price){alert('Please enter product name and price.');return;}
+  let imgUrl=null;
+  if(imgFile){imgUrl=await uploadToImgBB(imgFile);}
+  const product={id:Date.now(),name,cat,price,oldprice,desc,img:'📦',imgUrl,badge:''};
+  products.push(product);
+  localStorage.setItem('vvr_products',JSON.stringify(products));
+  renderProducts();renderAdminLists();
+  document.getElementById('p-name').value='';document.getElementById('p-price').value='';
+  document.getElementById('p-oldprice').value='';document.getElementById('p-desc').value='';
+  document.getElementById('p-img').value='';document.getElementById('p-preview').innerHTML='';
+  const s=document.getElementById('p-success');s.style.display='block';
+  setTimeout(()=>s.style.display='none',3000);
+}
+
+async function addProperty(){
+  const name=document.getElementById('pr-name').value.trim();
+  const type=document.getElementById('pr-type').value;
+  const price=document.getElementById('pr-price').value.trim();
+  const area=document.getElementById('pr-area').value.trim();
+  const loc=document.getElementById('pr-loc').value.trim();
+  const desc=document.getElementById('pr-desc').value.trim();
+  const imgFile=document.getElementById('pr-img').files[0];
+  if(!name||!price||!loc){alert('Please fill name, price and location.');return;}
+  let imgUrl=null;
+  if(imgFile){imgUrl=await uploadToImgBB(imgFile);}
+  const emojis={plot:'🏞️',flat:'🏢',agriculture:'🌾'};
+  const property={id:Date.now(),name,type,price,area,loc,desc,img:emojis[type],imgUrl};
+  properties.push(property);
+  localStorage.setItem('vvr_properties',JSON.stringify(properties));
+  renderProperties();renderAdminLists();
+  document.getElementById('pr-name').value='';document.getElementById('pr-price').value='';
+  document.getElementById('pr-area').value='';document.getElementById('pr-loc').value='';
+  document.getElementById('pr-desc').value='';document.getElementById('pr-img').value='';
+  document.getElementById('pr-preview').innerHTML='';
+  const s=document.getElementById('pr-success');s.style.display='block';
+  setTimeout(()=>s.style.display='none',3000);
+}
+
+function deleteProduct(id){
+  if(!confirm('Delete this product?'))return;
+  products=products.filter(p=>p.id!==id);
+  localStorage.setItem('vvr_products',JSON.stringify(products));
+  renderProducts();renderAdminLists();
+}
+function deleteProperty(id){
+  if(!confirm('Delete this property?'))return;
+  properties=properties.filter(p=>p.id!==id);
+  localStorage.setItem('vvr_properties',JSON.stringify(properties));
+  renderProperties();renderAdminLists();
+}
+
+function renderAdminLists(){
+  document.getElementById('p-count').textContent=products.length;
+  document.getElementById('pr-count').textContent=properties.length;
+  document.getElementById('productsList').innerHTML=products.map(p=>`
+    <div class="item-row">
+      <div class="item-row-info">
+        <div class="item-row-img">${p.imgUrl?`<img src="${p.imgUrl}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;">`:p.img}</div>
+        <div><div class="item-row-name">${p.name}</div><div class="item-row-sub">${p.cat} — ${p.price}</div></div>
+      </div>
+      <button class="delete-btn" onclick="deleteProduct(${p.id})">🗑 Delete</button>
+    </div>`).join('');
+  document.getElementById('propertiesList').innerHTML=properties.map(p=>`
+    <div class="item-row">
+      <div class="item-row-info">
+        <div class="item-row-img">${p.imgUrl?`<img src="${p.imgUrl}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;">`:p.img}</div>
+        <div><div class="item-row-name">${p.name}</div><div class="item-row-sub">${p.type} — ${p.price} — ${p.loc}</div></div>
+      </div>
+      <button class="delete-btn" onclick="deleteProperty(${p.id})">🗑 Delete</button>
+    </div>`).join('');
+  const savedKey=localStorage.getItem('vvr_imgbb')||'';
+  document.getElementById('imgbb-key').value=savedKey==='YOUR_IMGBB_API_KEY'?'':savedKey;
+}
+
+function saveSettings(){
+  const key=document.getElementById('imgbb-key').value.trim();
+  const pass=document.getElementById('new-pass').value.trim();
+  if(key)localStorage.setItem('vvr_imgbb',key);
+  if(pass){localStorage.setItem('vvr_pass',pass);adminPass=pass;}
+  const s=document.getElementById('settings-success');s.style.display='block';
+  setTimeout(()=>s.style.display='none',3000);
+}
+
+// ── INIT ──
+renderProducts();
+renderProperties();
+</script>
+</body>
+</html>
